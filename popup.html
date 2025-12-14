@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 15px;
+      font-family: 'Microsoft YaHei', sans-serif;
+    }
+    h3 {
+      margin: 0 0 15px 0;
+      color: #333;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    #convertBtn {
+      background: #4CAF50;
+      color: white;
+    }
+    #convertBtn:hover {
+      background: #45a049;
+    }
+    #status {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      display: none;
+    }
+    .success {
+      background: #dff0d8;
+      color: #3c763d;
+    }
+    .error {
+      background: #f2dede;
+      color: #a94442;
+    }
+  </style>
+</head>
+<body>
+  <h3>📄 Yahboom to Markdown</h3>
+  <button id="convertBtn">转换并下载 Markdown</button>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
