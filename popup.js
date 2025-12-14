@@ -19,11 +19,13 @@ document.getElementById('convertBtn').addEventListener('click', async () => {
     // 查找包含内容的结果
     let content = null;
     let title = 'document';
+    let baseUrl = '';
     
     for (const result of results) {
       if (result.result && result.result.content) {
         content = result.result.content;
         title = result.result.title || title;
+        baseUrl = result.result.baseUrl || '';
         break;
       }
     }
@@ -33,7 +35,7 @@ document.getElementById('convertBtn').addEventListener('click', async () => {
     }
 
     // 转换为Markdown
-    const markdown = htmlToMarkdown(content);
+    const markdown = htmlToMarkdown(content, baseUrl);
     
     // 下载文件
     downloadMarkdown(markdown, title);
@@ -60,13 +62,20 @@ function extractContent() {
   const h1 = writeDiv.querySelector('h1, h2');
   const title = h1 ? h1.textContent.trim() : document.title;
 
+  // 获取基础URL用于处理相对路径的图片
+  const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+
   return {
     content: writeDiv.innerHTML,
-    title: title
+    title: title,
+    baseUrl: baseUrl
   };
 }
 
-function htmlToMarkdown(html) {
+let imageBaseUrl = '';
+
+function htmlToMarkdown(html, baseUrl) {
+  imageBaseUrl = baseUrl;
   // 创建临时DOM解析HTML
   const parser = new DOMParser();
   const doc = parser.parseFromString(html, 'text/html');
@@ -134,8 +143,12 @@ function convertElement(el) {
       }
       return text;
     case 'img':
-      const src = el.getAttribute('src') || '';
+      let src = el.getAttribute('src') || '';
       const alt = el.getAttribute('alt') || '';
+      // 将相对路径转换为完整URL
+      if (src && !src.startsWith('http') && !src.startsWith('data:')) {
+        src = imageBaseUrl + src;
+      }
       return `![${alt}](${src})\n\n`;
     case 'ul':
       return convertList(el, false) + '\n';
